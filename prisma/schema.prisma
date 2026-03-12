@@ -1,0 +1,130 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// MODELOS PRINCIPALES
+// ============================================
+
+model Admin {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("admins")
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  icon        String   // Nombre del icono de Lucide
+  features    String[] // Array de características
+  order       Int      @default(0)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("services")
+}
+
+model TeamMember {
+  id          String   @id @default(uuid())
+  name        String
+  role        String
+  specialty   String
+  description String
+  image       String?  // URL de la imagen
+  order       Int      @default(0)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("team_members")
+}
+
+model PortfolioItem {
+  id          String   @id @default(uuid())
+  title       String
+  category    String
+  description String
+  image       String   // URL de la imagen principal
+  gallery     String[] // URLs de imágenes adicionales
+  client      String?
+  year        String?
+  link        String?
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("portfolio_items")
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  description String
+  price       Float
+  image       String   // URL de la imagen
+  category    String   // illustration, merchandise, etc.
+  stock       Int      @default(0)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("products")
+}
+
+model SiteConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String   // JSON stringificado
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("site_configs")
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contact_messages")
+}
+
+model SocialLink {
+  id       String @id @default(uuid())
+  platform String @unique // instagram, facebook, tiktok, behance, linkedin
+  url      String
+  order    Int    @default(0)
+
+  @@map("social_links")
+}
+
+// ============================================
+// CONTENIDO DEL SITIO (JSON)
+// ============================================
+
+model SiteContent {
+  id        String   @id @default(cuid())
+  section   String   @unique // hero, about, history, kioskito, contact, footer
+  content   String   // JSON stringificado
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_contents")
+}
